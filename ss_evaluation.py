@@ -198,7 +198,7 @@ def size_table(params, sizes=C.SIZES, seeds=C.SIZE_SEEDS, limit=C.HIGHS_LIMIT, p
         for seed in seeds:
             d = md.generate_design(P, D, S, params.density, params.spread, params.load, seed, params.k, params.fix)
             try:
-                opt = fm.solve_mip(d, time_limit=limit)
+                opt = fm.solve_mip(d, time_limit=limit, require_proof=False)
             except fm.Infeasible:
                 continue
             r = run(d, iters=60)

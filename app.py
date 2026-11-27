@@ -173,8 +173,12 @@ sync_query_params({"net_select": net_key, "k_slider": int(K), "p_slider": int(p)
 
 params = ev.normalise(ev.NetParams(net_key, int(K), int(p), int(d), int(s), int(density), int(spread), int(load), int(fix), int(seed), int(gw), int(gh), int(gdensity), int(gcap), int(gdem), int(gseed)))
 opts = ev.Opts(start, memory, perturb, polish, float(damping), int(iters), control)
-with st.spinner("Rechne..."):
-    a = _analysis(params, opts)
+try:
+    with st.spinner("Rechne..."):
+        a = _analysis(params, opts)
+except ev.fm.NotProven as fehler:
+    st.error(str(fehler))
+    st.stop()
 design = a.design
 level, code, dat = ev.verdict(a)
 is_fixed = net_key in C.FIXED_NETS
@@ -320,7 +324,7 @@ else:
         st.plotly_chart(build_sizes(sz), width="stretch", key="sizes_chart")
         st.table({"Werke/Verteilzentren/Filialen": [f"{r['size'][0]}/{r['size'][1]}/{r['size'][2]}" for r in sz], "Entwurfskanten": [_f(r["groups"], 0) for r in sz], "Lücke Slope Scaling": [_pct(r["gap"]) for r in sz],
                   "Sekunden Slope Scaling": [_sec(r["seconds"]) for r in sz], "Sekunden HiGHS": [_sec(r["highs"]) for r in sz]})
-        st.caption("Die Lücke ist gegen die beste Lösung, die HiGHS im Zeitlimit fand, gerechnet (bei Zeitlimit nicht das bewiesene Optimum). Auf kleinen Netzen (wie denen der Vorgänger, 27 Entwurfskanten) ist HiGHS in Hundertstelsekunden fertig und das Verfahren ohne Nutzen; erst bei vielen hundert Entwurfskanten wird der Zeitunterschied groß - zum Preis einer Lücke, die mit der Größe wächst (in der Messreihe der Tests etwa 10 % bei 460 und 14 % bei 1 200 Entwurfskanten; je nach Rechner und Zeitlimit etwas anders).")
+        st.caption("Die Lücke ist gegen die beste Lösung, die HiGHS im Zeitlimit fand, gerechnet (bei Zeitlimit nicht das bewiesene Optimum). Auf kleinen Netzen (wie denen der Vorgänger, 27 Entwurfskanten) ist HiGHS in Hundertstelsekunden fertig und das Verfahren ohne Nutzen; erst bei vielen hundert Entwurfskanten wird der Zeitunterschied groß - zum Preis einer Lücke, die mit der Größe wächst (in der Messreihe der Tests etwa 10 % bei 460 und 12 bis 14 % bei 1 200 Entwurfskanten; je nach Rechner und Zeitlimit etwas anders).")
 
 st.markdown("---")
 

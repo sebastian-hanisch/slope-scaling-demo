@@ -36,7 +36,7 @@ Lehrnetze: **Big-M-Falle** – das erste LP wählt die breite Kante (Kosten 31),
 **Die letzte Iteration ist nicht die beste.** Die wahren Kosten schwanken von Iteration zu Iteration; in **62 %** der Netze ist die letzte Iteration schlechter als die beste (im Mittel 3,2 % gegen 1,1 %). Im Extremfall (Seed 38, reines Verfahren, Optimum 1 549) trifft das erste LP mit 1 554 fast das Optimum (0,3 %), danach wird es schlechter: nach 9 Iterationen liegt der Fixpunkt bei 1 909, **23 % darüber**. Deshalb wird die beste gefundene Lösung gemerkt.
 **Was jede Zutat leistet** (Lücke im Mittel, 21 Netze): reines Slope Scaling 2,25 % · mit Politur 1,8 % · dazu Gedächtnis 1,55 % · Störung 1,4 % · Dämpfung 0,5 allein 1,7 % (aber 9 Zyklen) · Startsteigung Nachfrage 1,15 % · **Dämpfung + Störung 0,74 %** (Optimum in 15 von 21 Netzen). Negativkontrollen (ohne Politur und Störung): mit nur einem LP (Steigung nie angepasst) 7,6 % (Optimum in nur etwa 2 von 21), mit der letzten statt der besten Iteration 3,0 % gegen 2,25 %.
 
-**Es lohnt sich erst bei großen Netzen – und die Lücke wächst.** Slope Scaling gegen das direkte MIP von HiGHS (Zeitlimit 20 s, je zwei feste Netze): bei etwa 68 Entwurfskanten Lücke 7 %, bei etwa 460 Kanten 10 % (1,5 gegen 3,5 Sekunden), bei etwa 1 200 Kanten 14 % (2,9 gegen 18 Sekunden; die Lücke gegen die beste Lösung, die HiGHS im Zeitlimit fand). Auf den kleinen Netzen der Vorgänger (27 Entwurfskanten) ist HiGHS **schneller** als Slope Scaling (etwa 0,02 gegen 0,05 Sekunden).
+**Es lohnt sich erst bei großen Netzen – und die Lücke wächst.** Slope Scaling gegen das direkte MIP von HiGHS (Zeitlimit 20 s, je zwei feste Netze): bei etwa 68 Entwurfskanten Lücke 7 %, bei etwa 460 Kanten 10 % (1,5 gegen 3,5 Sekunden), bei etwa 1 200 Kanten 12 bis 14 % (2,9 gegen 18 Sekunden; die Lücke gegen die beste Lösung, die HiGHS im Zeitlimit fand: bei einem der zwei Netze ist sie dort nicht bewiesen, und die Zahl hängt daran, was der Löser in 20 s findet; 14 % in der ersten Messung, 12 % mit relativer Lücke 0). Auf den kleinen Netzen der Vorgänger (27 Entwurfskanten) ist HiGHS **schneller** als Slope Scaling (etwa 0,02 gegen 0,05 Sekunden).
 
 ## Was nicht funktioniert hat / Vorab-Hypothesen
 
@@ -47,8 +47,8 @@ Vor dem Bau standen acht Vermutungen im Plan. Gemessen:
 - **„Die letzte Iteration ist oft schlechter als die beste“ – bestätigt, und stärker als gedacht:** in 62 % der Netze, im Extremfall 23 % gegen 0,3 %.
 - **„Zyklen und Stagnation sind häufig“ – nur ohne Störung:** das reine Verfahren zyklt in 3 von 21 Netzen, mit Dämpfung allein in 9, mit Standardoptionen in 1 von 34.
 - **„Besser als das Aufrunden“ – bestätigt für Distributionsnetze** (0,7 gegen 5,1 %), auf Streckennetzen nur knapp (1,6 gegen 2,5 %): dort ist das Aufrunden schon gut, weil die starke Kopplung die Schranke stützt.
-- **„Slope Scaling gewinnt bei großen Netzen mit Zeitgrenze“ – nur mäßig.** HiGHS löst selbst Netze mit 460 Entwurfskanten in wenigen Sekunden und mit 1 200 in 18 Sekunden; Slope Scaling ist dort 2- bis 6-mal schneller, aber 10 bis 14 % über dem Optimum. Wer die exakte Lösung braucht, nimmt HiGHS; wer in Sekunden eine brauchbare will oder das MIP nicht mehr in den Speicher passt, Slope Scaling.
-- **„Die Güte fällt mit der Größe“ – bestätigt:** 7 → 10 → 14 %.
+- **„Slope Scaling gewinnt bei großen Netzen mit Zeitgrenze“ – nur mäßig.** HiGHS löst selbst Netze mit 460 Entwurfskanten in wenigen Sekunden und mit 1 200 in 18 Sekunden; Slope Scaling ist dort 2- bis 6-mal schneller, aber 10 bis 14 % über der besten Lösung von HiGHS. Wer die exakte Lösung braucht, nimmt HiGHS; wer in Sekunden eine brauchbare will oder das MIP nicht mehr in den Speicher passt, Slope Scaling.
+- **„Die Güte fällt mit der Größe“ – bestätigt:** 7 → 10 → 12 bis 14 %.
 - **Auf kleinen Netzen ist es langsamer als das exakte MIP** (27 Entwurfskanten: 0,05 gegen 0,02 Sekunden) – ein Verfahren für große Netze, nicht für die Demo-Netze.
 
 ## Was die Demo zeigt

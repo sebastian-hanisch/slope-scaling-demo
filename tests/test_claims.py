@@ -92,7 +92,7 @@ def test_negative_controls():
 
 
 def test_sizes():
-    """Netze mit 68 / 464 / 1 200 Entwurfskanten (je zwei feste, HiGHS mit Zeitlimit 20 s): Lücke 7 / 10 / 14 % (gegen die beste HiGHS-Lösung), Slope Scaling 0,1 / 1,5 / 2,9 Sekunden gegen HiGHS 0,3 / 3,5 / 18: der Zeitgewinn wächst, die Lücke auch."""
+    """Netze mit 68 / 464 / 1 200 Entwurfskanten (je zwei feste, HiGHS mit Zeitlimit 20 s): Lücke 7 / 10 / 12 bis 14 % (gegen die beste HiGHS-Lösung), Slope Scaling 0,1 / 1,5 / 2,9 Sekunden gegen HiGHS 0,3 / 3,5 / 18: der Zeitgewinn wächst, die Lücke auch."""
     rows = ev.size_table(P)
     small, mid, big = rows
     assert [round(r["groups"]) for r in rows] == pytest.approx([68, 464, 1200], abs=45) or (60 <= small["groups"] <= 80 and 400 <= mid["groups"] <= 520 and 1000 <= big["groups"] <= 1400)
